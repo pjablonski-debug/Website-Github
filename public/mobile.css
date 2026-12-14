@@ -1,343 +1,151 @@
 /* ==========================================================================
-   Opticent | Mobile Stylesheet
-   Max-width: 768px targets tablets and mobile devices
-========================================================================== 
-*/
+   Opticent | Mobile Stylesheet (tablets and phones, 900px and below)
+========================================================================== */
+.waffle-btn { display: none; }
 
-/* Hide mobile elements on desktop */
-.waffle-btn {
-    display: none;
-}
+@media screen and (max-width: 900px) {
+    body { overflow-x: hidden; }
 
-@media screen and (max-width: 768px) {
-    
-    /* --- Global & Typography --- */
-    body {
-        overflow-x: hidden;
-    }
-    .section-title {
-        font-size: 28px !important;
-    }
-    .hero-h1 {
-        font-size: 32px !important;
-    }
-    .hero-sub {
-        font-size: 15px;
-    }
-
-    /* HaloM400 swappable-lens image */
-    #view-HaloM .image-block.layers-img img {
-        max-height: 200px;
-    }
-
-    /* Forces the body background to match the Metrology theme when active */
-    body:has(.sw.metro) {
-        background-color: #310D00;
-    }
-
-    /* --- Navigation & Waffle Menu --- */
-    nav {
-        height: auto;
-        padding: 1rem 1.5rem;
-        display: flex;
-        flex-direction: row; 
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap; 
-    }
-    
-    /* Order properties keep the logo and waffle on top, menu items below */
+    /* Navigation: logo + menu button, links fold out below */
+    nav, body.home nav { height: auto; padding: 0.9rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
     .logo-lockup { order: 1; }
-    .waffle-btn { order: 2; }
-    
-    .waffle-btn {
-        display: block;
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0.5rem;
-    }
-    
-    .waffle-btn svg {
-        width: 24px;
-        height: 24px;
-        fill: #fff; 
-        transition: fill 1.2s ease;
-    }
-    
-    /* Metro mode recolors the waffle icon */
-    .sw.metro .waffle-btn svg {
-        fill: var(--ba); 
-    }
+    .waffle-btn { order: 2; display: block; background: transparent; border: none; cursor: pointer; padding: 0.4rem; }
+    .waffle-btn svg { width: 24px; height: 24px; fill: #fff; }
+    nav .nav-links, nav .nav-cta { display: none; }
+    nav.open .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 0.25rem; padding: 1rem 0 0.5rem; width: 100%; order: 3; }
+    nav.open .nav-cta { display: block; text-align: center; order: 4; width: 100%; margin: 0.75rem 0 0.5rem; }
+    nav .nav-links > li > a { padding: 10px 0; width: 100%; }
+    nav .nav-links > li > a.active-page { border-bottom-color: transparent; color: var(--sky); }
+    .nav-caret { display: none; }
+    .dropdown-menu { position: static; transform: none !important; opacity: 1; visibility: visible; width: 100%; grid-template-columns: 1fr; gap: 0.25rem; padding: 0.75rem 1rem; margin: 0 0 0.5rem; box-shadow: none; border-radius: 10px; background: rgba(255,255,255,0.05); }
+    .dropdown-menu::before { display: none; }
+    .dd-label { color: var(--sky); border-bottom-color: var(--line-dark); padding-top: 6px; }
+    .dd-name { color: #fff; }
+    .dd-desc { color: var(--muted-dark); }
+    .dropdown-menu a:hover { background: rgba(255,255,255,0.06); }
+    .dd-all { border-top-color: var(--line-dark); }
+    .dd-all span { color: var(--sky); }
 
-    /* Hide links and pill by default on mobile */
-    nav .nav-links,
-    nav .switcher-pill {
-        display: none;
-    }
-    
-    nav .nav-links {
-        padding: 0;
-    }
+    /* Home hero */
+    .hero-full .hero-content { padding: 7rem 1.5rem 5rem; }
+    .hero-h1 { font-size: 40px; }
+    .hero-sub { font-size: 16px; }
+    .scroll-cue { display: none; }
+    .hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
+    .hero-actions a { justify-content: center; }
 
-    /* Show them when the 'open' class is toggled via JS */
-    nav.open .switcher-pill {
-        display: inline-flex;
-        width: max-content; /* Prevents uneven stretching */
-        margin: 1.5rem auto 0 auto;
-        order: 3; /* Puts slider at the top of the dropdown */
-    }
+    /* Page heroes */
+    .page-hero { padding: 4rem 1.5rem 4rem; }
+    .page-hero-inner { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+    .page-hero-text { align-items: center; }
+    .page-hero h1 { font-size: 38px; }
+    .page-hero h2.tagline { font-size: 26px; }
+    .page-hero .lead { font-size: 16px; }
+    .product-logo.wide { width: 260px; }
+    .product-logo.ring { width: auto; height: 68px; margin-bottom: calc(1.75rem + 11px); }
+    .product-logo.square { width: 130px; }
+    .hero-media img.product-shot { max-height: 300px; }
+    .btn-row { justify-content: center; }
 
-    nav.open .nav-links {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.5rem;
-        padding: 1.5rem 0 1rem 0;
-        width: 100%;
-        order: 4; /* Puts links under the slider */
-    }
+    /* Sections */
+    .section { padding: 3.75rem 1.25rem 4.5rem; }
+    .section-head { margin-bottom: 2.5rem; }
+    .title { font-size: 32px; }
+    .split .title { font-size: 30px; }
+    .lead { font-size: 16px; }
+    .grid-2, .grid-3, .grid-4, .steps { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+    .split.reverse > .split-media { order: 0; }
+    .split .btn-row { justify-content: center; }
+    .split .check-list { text-align: left; }
+    .industry-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat { padding: 1.75rem 1rem; }
+    .cta-band { padding: 4rem 1.5rem 4.5rem; }
+    .cta-band .btn-row { flex-direction: column; align-items: stretch; }
+    .compare-table th, .compare-table td { padding: 0.8rem 0.6rem; font-size: 12.5px; }
 
-    /* --- Hero Sections --- */
-    .hero {
-        /* Puts the image on top of the text */
-        flex-direction: column-reverse; 
-        text-align: center;
-        padding-top: 0;
-    }
-    
-    /* Added "body" to increase specificity and override the <style> block in products.html */
-    body .product-view .hero { 
-        min-height: auto !important; 
-        max-height: none !important; 
-    }
-    
-    body .hero-visual {
-        width: 100% !important;
-        padding: 2rem 1.5rem 0rem 1.5rem !important; 
-    }
-
-    body .product-hero-visual {
-        padding: 2rem 1.5rem 0rem 1.5rem !important; 
-        width: 100% !important;
-    }
-    
-    /* Forces the product images to scale down and removes the 600px gap */
-    body .product-hero-visual img {
-        height: auto !important;
-        max-height: 300px !important;
-        width: 100% !important;
-        object-fit: contain !important;
-    }
-    
-    body .hero-content {
-        padding: 1.5rem 1.5rem 3rem 1.5rem !important; 
-        align-items: center !important;
-        text-align: center;
-        width: 100% !important;
-    }
-    
-    .hero-actions {
-        justify-content: center;
-        width: 100%;
-        flex-direction: column;
-        gap: 1rem;
-    }
-    
-    .hero-actions a, 
-    .hero-actions button {
-        width: 100%;
-        justify-content: center;
-    }
-
-    /* --- Layout Features & Grids --- */
-    .features {
-        padding: 3rem 1.5rem !important;
-    }
-    .content-block {
-        text-align: center;
-    }
-    
-    /* Stacks the 50/50 image and text sections */
-    .split-section, 
-    .split-section.layers-cluster {
-        grid-template-columns: 1fr !important;
-        flex-direction: column !important;
-        gap: 2.5rem !important;
-        text-align: center;
-    }
-    
-    /* Fixes the Right-to-Left hack used for reverse sections on desktop */
-    .split-section.reverse {
-        direction: ltr !important;
-    }
-    
-    .cards-grid {
-        grid-template-columns: 1fr !important;
-        gap: 1.5rem !important;
-    }
-    .image-block {
-        width: 100% !important;
-    }
-    .image-block img {
-        max-height: 300px;
-        width: 100%;
-        object-fit: cover;
-    }
-    .image-block.layers-img img {
-        object-position: center !important;
-    }
-
-    /* Forces the Aurora comparison image to stay inside the screen */
-    .image-block.compare-img img {
-        width: 100% !important;
-        height: auto !important;
-        max-height: 300px !important;
-        object-fit: contain !important;
-    }
-
-    /* --- Specific Component Adjustments --- */
-    
-    /* Technology Page Vertical Carousel */
-    .vert-logo-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 1.5rem;
-    }
-    
-    /* Index Page Specifications Sidebar */
-    .spec-layout-wrapper {
-        flex-direction: column !important;
-        gap: 2rem !important;
-    }
-    .spec-sidebar {
-        position: static !important;
-        flex: none !important;
-        width: 100% !important;
-        text-align: center;
-    }
-    
-    /* Products Page Tabs & Tables */
-    /* Force horizontal product tabs on mobile */
-    .product-tabs {
-        padding: 1rem 1.5rem !important; /* Shrinks the wide desktop padding */
-    }
-
-    .product-tabs > div {
-        flex-direction: row !important;
-        flex-wrap: nowrap !important; /* Forces them to stay on one line */
-        justify-content: center !important;
-        gap: 1rem !important; /* Reduces the gap to fit smaller screens */
-    }
-
-    .product-tabs a {
-        width: max-content !important; /* Hugs the text tightly instead of stretching */
-        flex: 0 0 auto !important; /* Prevents flexbox from forcing them wide */
-        font-size: 13px !important; /* Slightly smaller text to fit side-by-side */
-        white-space: nowrap !important; /* Prevents text inside the link from breaking */
-    }
-    .specs-grid {
-        grid-template-columns: 1fr !important;
-    }
-    .compare-table-wrapper {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        margin: 1rem -1.5rem 0 -1.5rem; 
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
-    }
-
-    /* Allow the Halo comparison table to fit on mobile */
-    .compare-table {
-        min-width: 100% !important;
-    }
-
-    .compare-table th, 
-    .compare-table td {
-        padding: 0.75rem 0.5rem !important;
-        font-size: 12px !important;
-    }
-
-    .check-icon {
-        font-size: 1rem !important;
-    }
-    
-    /* Contact Page Grid */
-    .contact-grid {
-        grid-template-columns: 1fr !important;
-        gap: 2.5rem !important;
-        padding: 2rem 1.5rem 4rem 1.5rem !important;
-    }
-    .contact-info {
-        text-align: center;
-    }
-    .contact-form-card {
-        padding: 2rem 1.5rem !important;
-    }
-
-    /* Research Page Grid */
-    .research-grid {
-        grid-template-columns: 1fr !important;
-        padding: 0 !important;
-    }
-    .research-paper-item {
-        padding: 1.5rem !important;
-    }
-    .paper-title {
-        font-size: 18px !important;
-    }
-
-    /* --- Footer --- */
-    .footer-grid {
-        flex-direction: column !important;
-        gap: 2.5rem !important;
-        text-align: center;
-    }
-    .foot-main {
-        margin: 0 auto;
-    }
-    .footer-logo-lockup {
-        justify-content: center;
-    }
-    .foot-bottom {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-    }
-
-    /* Fix for Arbiter carousel dots overflowing */
-    .car-dots {
-        gap: 6px !important;
-    }
-
-    .car-dot {
-        width: 25px !important;
-    }
+    /* Footer */
+    footer { padding: 3.5rem 1.5rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+    .footer-grid .foot-main { grid-column: 1 / -1; }
 }
 
-/* --- Small phones (iPhone SE/mini, most Androids) ---
-   Shrinks the header lockup so the waffle stays on the same row as the logo.
-   Slot height stays 18px because go() moves the reel by exactly -18px. */
 @media screen and (max-width: 400px) {
-    nav {
-        padding: 1rem 1rem;
-    }
-    .logo-lockup,
-    .logo-text-wrap {
-        gap: 8px;
-    }
-    .logo-img-wrap {
-        width: 36px;
-        height: 36px;
-    }
-    .logo-opticent {
-        height: 18px;
-    }
-    .logo-division {
-        font-size: 13px;
-        padding-left: 8px;
-    }
-    .waffle-btn {
-        padding: 0.25rem;
-    }
+    .logo-img-wrap { width: 34px; height: 34px; }
+    .logo-opticent { height: 18px; }
+    .hero-h1 { font-size: 34px; }
+    .page-hero h1 { font-size: 32px; }
+}
+
+@media (max-width: 900px) {
+  .notice { text-align: left; max-width: 340px; }
+}
+@media (max-width: 900px) {
+  .compare-table { min-width: 0; }
+  .compare-table th, .compare-table td { padding: 0.75rem 0.5rem; font-size: 12.5px; }
+  .compare-table th:first-child, .compare-table td:first-child { padding-left: 0.9rem; }
+  .compare-table th:not(:first-child), .compare-table td:not(:first-child) { width: 64px; }
+}
+@media (max-width: 900px) {
+  .grid-4.partner-tiles { grid-template-columns: repeat(2, 1fr); }
+  .grid-4.partner-tiles .card { height: 90px !important; }
+}
+@media (max-width: 900px) {
+  .partners-band { padding: 2.25rem 0 2.75rem; }
+  .partners-band .section-head { margin-bottom: 1.5rem; }
+  .partners-sub { font-size: 12px; }
+  .carousel-logo { max-width: 150px; margin: 0 1.6rem; zoom: 0.75; }
+  .leaders-grid { grid-template-columns: 1fr; }
+  .leader .role { white-space: normal; }
+}
+@media (max-width: 900px) {
+  .partners-band .container { padding: 0 1.25rem; }
+}
+@media (max-width: 900px) {
+  .page-hero::before { width: 460px; height: 460px; right: -200px; top: -60px; }
+}
+@media (max-width: 900px) {
+  .timeline { grid-template-columns: 1fr; gap: 2.25rem; text-align: left; padding-left: 2.25rem; }
+  .timeline::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(180deg, #cfd8e3 0%, #90caf9 55%, var(--blue-deep) 100%); }
+  .tl-item { padding-top: 0; }
+  .tl-dot { left: -2.25rem; top: 6px; }
+  .tl-year { font-size: 28px; }
+}
+@media (max-width: 900px) {
+  .partner-more { text-align: center; }
+}
+@media (max-width: 900px) {
+  .page-hero.hero-bleed { min-height: 0; flex-direction: column; padding-bottom: 0; }
+  .page-hero.hero-bleed .page-hero-text { max-width: none; }
+  .page-hero.hero-bleed .page-hero-inner { max-width: none; }
+  .hero-bleed-media { position: relative; order: 2; width: calc(100% + 3rem); height: 260px; margin: 2.5rem -1.5rem 0; }
+  .hero-bleed-media img { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%); mask-image: linear-gradient(180deg, transparent 0%, #000 35%); }
+}
+@media (max-width: 900px) {
+  .page-hero.compact { padding: 3.25rem 1.5rem 3rem; }
+  .page-hero.compact h1 { font-size: 34px; }
+  .fg-grid { grid-template-columns: 1fr; }
+  .fg-tabs { gap: 0.35rem; }
+  .fg-tabs button { font-size: 13px; padding: 0.5rem 0.7rem; }
+  .fg-img { height: 230px; }
+  .fg-img img { max-height: 200px; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .fg-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .sw-flow { grid-template-columns: 1fr; gap: 2.5rem; }
+  .sw-flow::before { left: 7px; right: auto; top: 8px; bottom: 0; width: 2px; height: auto; background: linear-gradient(180deg, #90caf9 0%, var(--blue-deep) 100%); }
+  .sw-flow::after { display: none; }
+  .sw-step { padding-left: 2.1rem; }
+  .sw-node { padding-top: 0; }
+  .sw-dot { left: -2.1rem; top: 2px; }
+  .sw-img { height: 190px; }
+}
+@media (max-width: 900px) {
+  .figure-plain img.tall-shot { max-height: 460px; }
+}
+@media (max-width: 900px) {
+  .hero-bleed-media.video { height: auto; }
+  .hero-bleed-media.video video { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 85%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 85%, transparent 100%); }
 }

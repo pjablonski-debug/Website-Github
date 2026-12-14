@@ -4,277 +4,274 @@
     <link rel="icon" href="/Images/Opticent.ico?v=__VERSION__">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Opticent | Health</title>
-    <script src="/router.js?v=__VERSION__"></script>
+    <title>Opticent</title>
+    <meta name="description" content="Opticent builds visible-light OCT (vis-OCT) imaging systems for human research, small-animal research and industrial metrology.">
+    <meta name="theme-color" content="#2b2f36">
     <link rel="stylesheet" href="/styles.css?v=__VERSION__">
     <link rel="stylesheet" href="/mobile.css?v=__VERSION__">
-    
 </head>
-<body>
+<body class="home">
 
 <div class="sw" id="sw">
-  <script>
-    // This runs before the browser paints the screen, preventing the blue flash
-    if (OpticentRouter.mode === 'metro') {
-      document.getElementById('sw').classList.add('metro');
-    }
-  </script>
   <nav id="nav">
-    <a href="/" class="logo-lockup">
-      <div class="logo-img-wrap">
-        <div class="logo-img logo-health" id="lh"><div class="logo-svg"></div></div>
-        <div class="logo-img logo-metro" id="lm"><div class="logo-svg"></div></div>
-      </div>
-      <div class="logo-text-wrap">
-        <span class="logo-opticent" role="img" aria-label="Opticent"></span>
-        <div class="logo-division">
-          <div class="slot-reel" id="reel">
-            <span class="slot-word">Health</span>
-            <span class="slot-word">Metrology</span>
-          </div>
-        </div>
-      </div>
+    <a href="/" class="logo-lockup" aria-label="Opticent home">
+      <div class="logo-img-wrap"><div class="logo-img"><div class="logo-svg"></div></div></div>
+      <div class="logo-text-wrap"><span class="logo-opticent" role="img" aria-label="Opticent"></span></div>
     </a>
 
     <button class="waffle-btn" id="menuToggle" aria-label="Toggle menu">
         <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="4" height="4" rx="1" />
-            <rect x="10" y="3" width="4" height="4" rx="1" />
-            <rect x="17" y="3" width="4" height="4" rx="1" />
-            <rect x="3" y="10" width="4" height="4" rx="1" />
-            <rect x="10" y="10" width="4" height="4" rx="1" />
-            <rect x="17" y="10" width="4" height="4" rx="1" />
-            <rect x="3" y="17" width="4" height="4" rx="1" />
-            <rect x="10" y="17" width="4" height="4" rx="1" />
-            <rect x="17" y="17" width="4" height="4" rx="1" />
+            <rect x="3" y="3" width="4" height="4" rx="1" /><rect x="10" y="3" width="4" height="4" rx="1" /><rect x="17" y="3" width="4" height="4" rx="1" />
+            <rect x="3" y="10" width="4" height="4" rx="1" /><rect x="10" y="10" width="4" height="4" rx="1" /><rect x="17" y="10" width="4" height="4" rx="1" />
+            <rect x="3" y="17" width="4" height="4" rx="1" /><rect x="10" y="17" width="4" height="4" rx="1" /><rect x="17" y="17" width="4" height="4" rx="1" />
         </svg>
     </button>
 
     <ul class="nav-links">
-      <li><a href="/" class="active-page">About Us</a></li>
       <li><a href="/technology">Technology</a></li>
-      <li><a href="/products">Products</a></li>
+      <li class="nav-dropdown">
+        <a href="/products" aria-haspopup="true">Products <svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="dropdown-menu">
+          <div class="dd-group">
+            <p class="dd-label">Human</p>
+            <a href="/aurora-r4"><span class="dd-name">AuroraR4</span><span class="dd-desc">Retinal imaging</span></a>
+            <a href="/aurora-c4"><span class="dd-name">AuroraC4</span><span class="dd-desc">Anterior segment imaging</span></a>
+          </div>
+          <div class="dd-group">
+            <p class="dd-label">Animal</p>
+            <a href="/halo375"><span class="dd-name">Halo375</span><span class="dd-desc">Small-animal retina</span></a>
+            <a href="/haloc375"><span class="dd-name">HaloC375</span><span class="dd-desc">Small-animal anterior segment</span></a>
+          </div>
+          <div class="dd-group">
+            <p class="dd-label">Metrology</p>
+            <a href="/halom400"><span class="dd-name">HaloM400</span><span class="dd-desc">Industrial inspection</span></a>
+          </div>
+          <a href="/products" class="dd-all"><span>View all systems →</span></a>
+        </div>
+      </li>
+      <li class="nav-dropdown">
+        <a href="/software" aria-haspopup="true">Software <svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="dropdown-menu dropdown-narrow">
+          <div class="dd-group">
+            <p class="dd-label">Software</p>
+            <a href="/helios"><span class="dd-name">Helios</span><span class="dd-desc">On-system acquisition</span></a>
+            <a href="/visoct-explorer"><span class="dd-name">VisOCT Explorer</span><span class="dd-desc">Post-processing on any device</span></a>
+          </div>
+        </div>
+      </li>
       <li><a href="/research">Research</a></li>
-      <li><a href="/contact">Contact Us</a></li>
     </ul>
 
-    <div class="switcher-pill">
-      <button class="switch-btn sw-active-h" id="bh" onclick="go('health')">Health</button>
-      <button class="switch-btn" id="bm" onclick="go('metro')">Metrology</button>
-    </div>
+    <a href="/contact" class="nav-cta">Contact Us</a>
   </nav>
 
-  <div class="main-container">
-    <div class="hero">
-      <div class="hero-content fade-target">
-        <h1 class="hero-h1" id="h1">Pushing the bounds of<br>ocular imaging.</h1>
-        <p class="hero-sub" id="sub">We deliver visible-light optical coherence tomography technology, which offers the highest spatial resolution and imaging contrast in the market for clinical and preclinical use.</p>
-        <div class="hero-actions">
-          <button class="hero-cta" id="cta" onclick="window.location.href=OpticentRouter.url('technology')">Learn More →</button>
-          
-          <a href="#leadership" class="hero-link-btn fade-target">
-            <div class="avatar-stack">
-              <img src="/Images/Leader1.webp?v=__VERSION__" alt="Leader">
-              <img src="/Images/Leader2.webp?v=__VERSION__" alt="Leader">
-              <img src="/Images/Leader3.webp?v=__VERSION__" alt="Leader">
-              <img src="/Images/Leader4.webp?v=__VERSION__" alt="Leader">
-            </div>
-            <span id="hlink">Meet Opticent's Leaders →</span>
-          </a>
-        </div>
-      </div>
-      <div class="hero-visual fade-target">
-        <video id="hero_vid_h" src="/Videos/Header_Health.webm?v=__VERSION__" autoplay muted loop playsinline preload="auto" aria-label="Hero Imaging"></video>
-        <video id="hero_vid_m" src="/Videos/Header_Metro.webm?v=__VERSION__" autoplay muted loop playsinline preload="auto" aria-label="Hero Imaging" hidden></video>
+  <div class="hero hero-full">
+    <div class="hero-bg" role="img" aria-label="vis-OCT image of the retina"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Visible-light optical coherence tomography</p>
+      <h1 class="hero-h1">Pushing the bounds of optical imaging.</h1>
+      <p class="hero-sub">Opticent builds vis-OCT systems with the highest spatial resolution and imaging contrast on the market, for human research, small-animal research and industrial metrology.</p>
+      <div class="hero-actions">
+        <a href="/products" class="hero-cta">View our systems</a>
+        <a href="/technology" class="hero-link-btn"><span>How vis-OCT works</span></a>
       </div>
     </div>
+    <a href="#about" class="scroll-cue">Scroll ↓</a>
+  </div>
 
-    <div class="features features-alt" style="padding-top: 3rem; padding-bottom: 4rem; text-align: center; overflow: hidden;">
-      <p class="section-label fade-target" id="plabel">Our Partners</p>
-      <h2 class="section-title fade-target" id="ptitle" style="font-size: 24px; margin-bottom: 3rem;">We're trusted by industry leaders worldwide.</h2>
-      
-      <div class="carousel-container fade-target" id="carousel-partners">
-        <div class="carousel-track">
-          <img src="/Images/Partner1.webp?v=__VERSION__" alt="Partner 1" class="carousel-logo">
-          <img src="/Images/Partner2.webp?v=__VERSION__" alt="Partner 2" class="carousel-logo">
-          <img src="/Images/Partner3.webp?v=__VERSION__" alt="Partner 3" class="carousel-logo">
-          <img src="/Images/Partner4.webp?v=__VERSION__" alt="Partner 4" class="carousel-logo">
-          <img src="/Images/Partner5.webp?v=__VERSION__" alt="Partner 5" class="carousel-logo">
-          <img src="/Images/Partner6.webp?v=__VERSION__" alt="Partner 6" class="carousel-logo">
-          <img src="/Images/Partner7.webp?v=__VERSION__" alt="Partner 7" class="carousel-logo">
-          <img src="/Images/Partner8.webp?v=__VERSION__" alt="Partner 8" class="carousel-logo">
-          <img src="/Images/Partner9.webp?v=__VERSION__" alt="Partner 9" class="carousel-logo">
-          <img src="/Images/Partner10.webp?v=__VERSION__" alt="Partner 10" class="carousel-logo">
-          <img src="/Images/Partner11.webp?v=__VERSION__" alt="Partner 11" class="carousel-logo">
-          <img src="/Images/Partner12.webp?v=__VERSION__" alt="Partner 12" class="carousel-logo">
-          <img src="/Images/Partner13.webp?v=__VERSION__" alt="Partner 13" class="carousel-logo">
-          <img src="/Images/Partner14.webp?v=__VERSION__" alt="Partner 14" class="carousel-logo">
-          <img src="/Images/Partner15.webp?v=__VERSION__" alt="Partner 15" class="carousel-logo">
-          <img src="/Images/Partner16.webp?v=__VERSION__" alt="Partner 16" class="carousel-logo">
-          <img src="/Images/Partner17.webp?v=__VERSION__" alt="Partner 17" class="carousel-logo">
-          
-          <img src="/Images/Partner1.webp?v=__VERSION__" alt="Partner 1" class="carousel-logo">
-          <img src="/Images/Partner2.webp?v=__VERSION__" alt="Partner 2" class="carousel-logo">
-          <img src="/Images/Partner3.webp?v=__VERSION__" alt="Partner 3" class="carousel-logo">
-          <img src="/Images/Partner4.webp?v=__VERSION__" alt="Partner 4" class="carousel-logo">
-          <img src="/Images/Partner5.webp?v=__VERSION__" alt="Partner 5" class="carousel-logo">
-          <img src="/Images/Partner6.webp?v=__VERSION__" alt="Partner 6" class="carousel-logo">
-          <img src="/Images/Partner7.webp?v=__VERSION__" alt="Partner 7" class="carousel-logo">
-          <img src="/Images/Partner8.webp?v=__VERSION__" alt="Partner 8" class="carousel-logo">
-          <img src="/Images/Partner9.webp?v=__VERSION__" alt="Partner 9" class="carousel-logo">
-          <img src="/Images/Partner10.webp?v=__VERSION__" alt="Partner 10" class="carousel-logo">
-          <img src="/Images/Partner11.webp?v=__VERSION__" alt="Partner 11" class="carousel-logo">
-          <img src="/Images/Partner12.webp?v=__VERSION__" alt="Partner 12" class="carousel-logo">
-          <img src="/Images/Partner13.webp?v=__VERSION__" alt="Partner 13" class="carousel-logo">
-          <img src="/Images/Partner14.webp?v=__VERSION__" alt="Partner 14" class="carousel-logo">
-          <img src="/Images/Partner15.webp?v=__VERSION__" alt="Partner 15" class="carousel-logo">
-          <img src="/Images/Partner16.webp?v=__VERSION__" alt="Partner 16" class="carousel-logo">
-          <img src="/Images/Partner17.webp?v=__VERSION__" alt="Partner 17" class="carousel-logo">
-        </div>
-      </div>
-
-      <div class="carousel-container fade-target" id="carousel-industries">
-        <div class="carousel-track track-industries">
-          <div class="industry-pill">Semiconductors</div>
-          <div class="industry-pill">Aerospace & Defense</div>
-          <div class="industry-pill">Medical Devices</div>
-          <div class="industry-pill">Optics & Photonics</div>
-          <div class="industry-pill">Automotive</div>
-          <div class="industry-pill">Consumer Electronics</div>
-          <div class="industry-pill">Precision Machining</div>
-          <div class="industry-pill">Displays & AR/VR</div>
-          <div class="industry-pill">Advanced Materials</div>
-          
-          <div class="industry-pill">Semiconductors</div>
-          <div class="industry-pill">Aerospace & Defense</div>
-          <div class="industry-pill">Medical Devices</div>
-          <div class="industry-pill">Optics & Photonics</div>
-          <div class="industry-pill">Automotive</div>
-          <div class="industry-pill">Consumer Electronics</div>
-          <div class="industry-pill">Precision Machining</div>
-          <div class="industry-pill">Displays & AR/VR</div>
-          <div class="industry-pill">Advanced Materials</div>
-        </div>
+  <div class="partners-band">
+    <div class="container">
+      <div class="section-head">
+        <p class="partners-sub">Trusted by leading research institutions and industry</p>
       </div>
     </div>
-
-    <div class="features">
-      <div class="spec-layout-wrapper" style="display: flex; gap: 4rem; max-width: 1300px; margin: 0 auto; align-items: flex-start;">
-  
-        <div class="spec-sidebar" style="flex: 0 0 300px; position: sticky; top: 100px;">
-          <p class="section-label fade-target" id="s_label">Performance</p>
-          <h2 class="section-title fade-target" id="s_title" style="font-size: 38px; line-height: 1.2;">Market-Leading Precision.</h2>
-          <p class="section-desc fade-target" id="s_desc" style="font-size: 15px; margin-top: 1rem;">
-            Our vis-OCT technology redefined the limits of axial resolution and imaging speed. Explore the core specifications that power our clinical and research platforms.
-          </p>
-        </div>
-
-        <div class="cards-grid fade-target" style="flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
-          
-          <div class="feat-card" style="border-top: 4px solid var(--ba); padding: 2.5rem 2rem;">
-            <div id="stat1_label" style="font-size: 11px; font-weight: 700; color: var(--bp); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;">Axial Resolution</div>
-            <div id="stat1_val" style="font-family: 'Outfit', sans-serif; font-size: 42px; font-weight: 300; color: #1a1a2e; margin-bottom: 0.5rem;">1.3 μm</div>
-            <p id="stat1_desc" class="feat-desc">Unprecedented clarity in tissue imaging, nearly 3x higher than current state-of-the-art clinical OCTs.</p>
-          </div>
-
-          <div class="feat-card" style="border-top: 4px solid var(--ba); padding: 2.5rem 2rem;">
-            <div id="stat2_label" style="font-size: 11px; font-weight: 700; color: var(--bp); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;">Scanning Angle</div>
-            <div id="stat2_val" style="font-family: 'Outfit', sans-serif; font-size: 42px; font-weight: 300; color: #1a1a2e; margin-bottom: 0.5rem;">56°</div>
-            <p id="stat2_desc" class="feat-desc">Wide-field coverage extending to the pupil pivotal point for comprehensive retinal diagnostics.</p>
-          </div>
-
-          <div class="feat-card" style="border-top: 4px solid var(--ba); padding: 2.5rem 2rem;">
-            <div id="stat3_label" style="font-size: 11px; font-weight: 700; color: var(--bp); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;">A-Line Rate</div>
-            <div id="stat3_val" style="font-family: 'Outfit', sans-serif; font-size: 42px; font-weight: 300; color: #1a1a2e; margin-bottom: 0.5rem;">125 KHz</div>
-            <p id="stat3_desc" class="feat-desc">Ultra-fast acquisition speeds powered by our flagship Blizzard spectrometer for rapid alignment.</p>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <div class="features features-alt">
-      <div class="split-section reverse fade-target">
-        <div class="content-block" style="margin-bottom: 0;">
-          <p class="section-label" id="p_label">Our Products</p>
-          <h2 class="section-title" id="p_title">We Develop Imaging Tools</h2>
-          <p class="section-desc" id="p_desc">Our tools aide top specialists in human clinical research, small animal ophthalmic research, metrology, and high performance spectrometry.<br>Put simply, our experts can fulfill your imaging needs.</p>
-          <button class="hero-cta" id="p_cta" style="background: var(--bnav); color: #fff;" onclick="window.location.href=OpticentRouter.url('products')">View our products →</button>
-        </div>
-        <div class="image-block">
-          <img id="products_img" src="/Images/Aurora.webp?v=__VERSION__" alt="Opticent Products">
-        </div>
+    <div class="carousel-container">
+      <div class="carousel-track">
+          <img src="/Images/Partners/Partner1.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:70px">
+          <img src="/Images/Partners/Partner2.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner3.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:50px">
+          <img src="/Images/Partners/Partner4.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:67px">
+          <img src="/Images/Partners/Partner5.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner6.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:67px">
+          <img src="/Images/Partners/Partner7.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:70px">
+          <img src="/Images/Partners/Partner8.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner9.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:43px">
+          <img src="/Images/Partners/Partner10.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner11.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner12.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:67px">
+          <img src="/Images/Partners/Partner13.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner14.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:47px">
+          <img src="/Images/Partners/Partner15.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner16.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner17.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:43px">
+          <img src="/Images/Partners/Partner1.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:70px">
+          <img src="/Images/Partners/Partner2.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner3.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:50px">
+          <img src="/Images/Partners/Partner4.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:67px">
+          <img src="/Images/Partners/Partner5.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner6.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:67px">
+          <img src="/Images/Partners/Partner7.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:70px">
+          <img src="/Images/Partners/Partner8.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner9.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:43px">
+          <img src="/Images/Partners/Partner10.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner11.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner12.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:67px">
+          <img src="/Images/Partners/Partner13.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner14.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:47px">
+          <img src="/Images/Partners/Partner15.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner16.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:72px">
+          <img src="/Images/Partners/Partner17.webp?v=__VERSION__" alt="" class="carousel-logo" style="height:43px">
       </div>
     </div>
   </div>
 
-  <div id="leadership" class="features" style="scroll-margin-top: 4rem;">
-    <div style="max-width: 1600px; margin: 0 auto;">
-    
-      <div class="content-block" style="text-align: center; margin: 0 auto 3rem auto;">
-        <p class="section-label fade-target" id="l_label">Leadership</p>
-        <h2 class="section-title fade-target" id="l_title" style="margin-bottom: 0;">Meet the Pioneers</h2>
+  <section class="section dark" id="about" style="scroll-margin-top: 72px;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">About Opticent</span>
+        <h2 class="title">One imaging technology, from the eye to the factory floor.</h2>
+        <p class="lead">Opticent grew out of Professor Hao F. Zhang's lab at Northwestern University, where vis-OCT was invented in 2013. With a decade of experience, we build tools that reveal structure at the micron scale, without contact and without damaging what is being imaged.</p>
       </div>
-      
-      <div class="cards-grid fade-target" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem;">
-        
-        <div class="feat-card" style="text-align: center;">
-          <img src="/Images/Leader1.webp?v=__VERSION__" alt="Leader 1" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.08);">
-          <h3 class="feat-title">Hao F. Zhang, Ph.D.</h3>
-          <p class="section-label" style="margin-bottom: 1rem;">CHAIR OF THE BOARD, CO-FOUNDER</p>
-          <p class="feat-desc">Professor of Biomedical Engineering and Ophthalmology at Northwestern University and co-inventor of Opticent's core technologies. As an R&D lead, he coordinates novel ophthalmologic imaging research and product development. Dr. Zhang holds a Ph.D. from Texas A&M, brings extensive expertise in biomedical optics and OCT, and has earned prestigious accolades including the NIH IMPACT award and the NAS Cozzarelli Prize.</p>
-        </div>
 
-        <div class="feat-card" style="text-align: center;">
-          <img src="/Images/Leader2.webp?v=__VERSION__" alt="Leader 2" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.08);">
-          <h3 class="feat-title">Cheng Sun, Ph.D.</h3>
-          <p class="section-label" style="margin-bottom: 1rem;">CO-FOUNDER</p>
-          <p class="feat-desc">Professor of Mechanical Engineering at Northwestern University and co-inventor of Opticent's core technologies. With over a decade of expertise in optics and advanced manufacturing, Dr. Sun co-leads R&D efforts in ophthalmic imaging research, product development, and grant acquisition. He holds a Ph.D. from Pennsylvania State University and concurrently directs pioneering, NSF-funded nanophotonics research at Northwestern.</p>
+      <div class="grid-2">
+        <div class="card media hover">
+          <div class="card-img contain-dark" style="height: 260px;"><video class="fade-x" src="/Videos/Header_Health.webm?v=__VERSION__" autoplay muted loop playsinline aria-label="vis-OCT scan of retinal layers"></video></div>
+          <div class="card-body"><span class="kicker">Ophthalmic research</span><h3>Insight into blinding disease</h3><p>We put vis-OCT at the forefront of ophthalmic research, giving scientists unprecedented insight into the origins and treatment of diseases such as glaucoma, in both human research and small-animal models.</p><a href="/products" class="text-link">Human and animal systems</a></div>
         </div>
-
-        <div class="feat-card" style="text-align: center;">
-          <img src="/Images/Leader3.webp?v=__VERSION__" alt="Leader 3" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.08);">
-          <h3 class="feat-title">Joel S. Schuman, M.D.</h3>
-          <p class="section-label" style="margin-bottom: 1rem;">BOARD MEMBER</p>
-          <p class="feat-desc">Dr. Schuman leads the Advanced Ophthalmic Imaging Laboratory (AOIL), directing a multidisciplinary team of ophthalmologists, experts, software specialists, and statisticians. His research primarily focuses on the study of glaucoma, a leading cause of global blindness. He and his colleagues pioneer the development of advanced imaging tools designed to accurately diagnose this debilitating disease, monitor its progression, and investigate its underlying pathogenesis.</p>
+        <div class="card media hover">
+          <div class="card-img contain-dark" style="height: 260px;"><video class="fill" src="/Videos/TechHero4.webm?v=__VERSION__" autoplay muted loop playsinline aria-label="3D vis-OCT volume of a micro-machined part"></video></div>
+          <div class="card-body"><span class="kicker">Industrial metrology</span><h3>Validate your products with certainty</h3><p>The same precision powers our metrology instruments, which capture micron-level detail and depth simultaneously and non-invasively. We work with you to deliver the resolution your application needs.</p><a href="/halom400" class="text-link">Metrology systems</a></div>
         </div>
-
-        <div class="feat-card" style="text-align: center;">
-          <img src="/Images/Leader4.webp?v=__VERSION__" alt="Leader 4" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.08);">
-          <h3 class="feat-title">Nicholas J. Volpe, M.D.</h3>
-          <p class="section-label" style="margin-bottom: 1rem;">BOARD MEMBER</p>
-          <p class="feat-desc">Professor and Chairman of the Department of Ophthalmology at Northwestern University’s Feinberg School of Medicine. Earning his credentials at Harvard Medical School, Dr. Volpe transformed Northwestern’s department into a premier research institution. His clinical and research interests include neuro-ophthalmic disorders, vis-OCT, and optic nerve disease. He serves on numerous boards, including the American Ophthalmological Society and the Heed Foundation.</p>
-        </div>
-        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
+  <section class="section light">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Performance</span>
+        <h2 class="title">Market-leading precision.</h2>
+        <p class="lead">Vis-OCT redefines the limits of resolution and speed, in living tissue and manufactured parts alike.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card stat"><div class="stat-val">1.3 μm</div><div class="stat-label">Axial resolution</div><div class="stat-note">In tissue, AuroraR4</div></div>
+        <div class="card stat"><div class="stat-val">1.2 μm</div><div class="stat-label">Lateral resolution</div><div class="stat-note">10× objective, HaloM400</div></div>
+        <div class="card stat"><div class="stat-val">250 kHz</div><div class="stat-label">A-line rate</div><div class="stat-note">Up to, with Blizzard spectrometer</div></div>
+        <div class="card stat"><div class="stat-val">56°</div><div class="stat-label">Field of view</div><div class="stat-note">To pupil pivot, AuroraR4</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Our systems</span>
+        <h2 class="title">Imaging systems for every application.</h2>
+        <p class="lead">Our tools serve specialists in human eye research, small-animal ophthalmic research, metrology and high-performance spectrometry.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card media">
+          <a href="/aurora-r4" class="card-img stage" style="height: 250px;"><img src="/Images/AuroraR4Render.webp?v=__VERSION__" alt="" loading="lazy"></a>
+          <div class="card-body"><span class="kicker">Human</span><h3>Human eye research</h3><p>Free-standing vis-OCT platforms for the human retina and anterior segment.</p><p style="margin-top:1.1rem; flex:0; font-size:14.5px;"><a href="/aurora-r4" style="color:var(--blue-deep);font-weight:600;text-decoration:none">AuroraR4</a> · <a href="/aurora-c4" style="color:var(--blue-deep);font-weight:600;text-decoration:none">AuroraC4</a></p></div>
+        </div>
+        <div class="card media">
+          <a href="/halo375" class="card-img stage" style="height: 250px;"><img src="/Images/Halo375Render.webp?v=__VERSION__" alt="" loading="lazy"></a>
+          <div class="card-body"><span class="kicker">Animal</span><h3>Small-animal research</h3><p>Retinal and anterior segment imaging for preclinical studies.</p><p style="margin-top:1.1rem; flex:0; font-size:14.5px;"><a href="/halo375" style="color:var(--blue-deep);font-weight:600;text-decoration:none">Halo375</a> · <a href="/haloc375" style="color:var(--blue-deep);font-weight:600;text-decoration:none">HaloC375</a></p></div>
+        </div>
+        <div class="card media">
+          <a href="/halom400" class="card-img stage" style="height: 250px;"><img src="/Images/HaloM400Render.webp?v=__VERSION__" alt="" loading="lazy"></a>
+          <div class="card-body"><span class="kicker">Metrology</span><h3>Industrial inspection</h3><p>Non-contact, micron-level cross-sectional and volumetric inspection.</p><p style="margin-top:1.1rem; flex:0; font-size:14.5px;"><a href="/halom400" style="color:var(--blue-deep);font-weight:600;text-decoration:none">HaloM400</a></p></div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top: 2.5rem;"><a href="/products" class="btn btn-primary">View all systems</a></div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Industries we serve</span>
+        <h2 class="title">Beyond the eye.</h2>
+        <p class="lead">The same micron-scale, non-contact imaging inspects parts and materials wherever tolerances are tight.</p>
+      </div>
+
+      <div class="industry-grid"><div class="card industry hover"><img src="/Images/Industry/semiconductor.webp?v=__VERSION__" alt=""><span>Semiconductors</span></div><div class="card industry hover"><img src="/Images/Industry/aerospace.webp?v=__VERSION__" alt=""><span>Aerospace</span></div><div class="card industry hover"><img src="/Images/Industry/medical-device.webp?v=__VERSION__" alt=""><span>Medical devices</span></div><div class="card industry hover"><img src="/Images/Industry/optics.webp?v=__VERSION__" alt=""><span>Optics &amp; photonics</span></div><div class="card industry hover"><img src="/Images/Industry/automotive.webp?v=__VERSION__" alt=""><span>Automotive</span></div><div class="card industry hover"><img src="/Images/Industry/electronics.webp?v=__VERSION__" alt=""><span>Consumer electronics</span></div><div class="card industry hover"><img src="/Images/Industry/machining.webp?v=__VERSION__" alt=""><span>Precision machining</span></div><div class="card industry hover"><img src="/Images/Industry/displays.webp?v=__VERSION__" alt=""><span>Displays &amp; AR/VR</span></div><div class="card industry hover"><img src="/Images/Industry/materials.webp?v=__VERSION__" alt=""><span>Advanced materials</span></div><div class="card industry hover"><img src="/Images/Industry/battery.webp?v=__VERSION__" alt=""><span>Battery manufacturing</span></div></div>
+    </div>
+  </section>
+
+  <section class="section light" id="leadership" style="scroll-margin-top: 72px;">
+    <div class="container wide">
+      <div class="section-head">
+        <span class="eyebrow">Leadership</span>
+        <h2 class="title">Meet the pioneers.</h2>
+        <p class="lead">Scientists and physicians who invented vis-OCT and have spent their careers advancing ophthalmic imaging.</p>
+      </div>
+
+      <div class="grid-4 leaders-grid" style="align-items: stretch;">
+        <div class="card leader"><img src="/Images/Leader1.webp?v=__VERSION__" alt="Hao F. Zhang, Ph.D."><h3>Hao F. Zhang, Ph.D.</h3><p class="role">Chair of the Board, Co-Founder</p><p>Professor of Biomedical Engineering and Ophthalmology at Northwestern University and co-inventor of Opticent's core technologies. He coordinates ophthalmic imaging research and product development, holds a Ph.D. from Texas A&amp;M, and has earned honors including the NIH IMPACT award and the NAS Cozzarelli Prize.</p></div>
+        <div class="card leader"><img src="/Images/Leader2.webp?v=__VERSION__" alt="Cheng Sun, Ph.D."><h3>Cheng Sun, Ph.D.</h3><p class="role">Co-Founder</p><p>Professor of Mechanical Engineering at Northwestern University and co-inventor of Opticent's core technologies. With over a decade of expertise in optics and advanced manufacturing, he co-leads R&amp;D, product development and grant acquisition. He holds a Ph.D. from Pennsylvania State University.</p></div>
+        <div class="card leader"><img src="/Images/Leader3.webp?v=__VERSION__" alt="Joel S. Schuman, M.D."><h3>Joel S. Schuman, M.D.</h3><p class="role">Board Member</p><p>Leads the Advanced Ophthalmic Imaging Laboratory (AOIL), a multidisciplinary team of ophthalmologists, engineers, software specialists and statisticians. His research focuses on glaucoma, a leading cause of blindness, and on imaging tools to diagnose it, monitor its progression and study its causes.</p></div>
+        <div class="card leader"><img src="/Images/Leader4.webp?v=__VERSION__" alt="Nicholas J. Volpe, M.D."><h3>Nicholas J. Volpe, M.D.</h3><p class="role">Board Member</p><p>Professor and Chairman of Ophthalmology at Northwestern University's Feinberg School of Medicine. Trained at Harvard Medical School, he built the department into a premier research institution. His interests include neuro-ophthalmic disorders, vis-OCT and optic nerve disease.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container narrow">
+      <h2 class="title">Let’s talk about your imaging needs.</h2>
+      <p class="lead">Whether you study the eye or inspect manufactured parts, our team can help you find the right system.</p>
+      <div class="btn-row" style="justify-content: center;"><a href="/contact" class="btn btn-primary">Contact us</a><a href="/products" class="btn btn-ghost">Browse systems</a></div>
+    </div>
+  </section>
   <footer>
     <div class="footer-grid">
       <div class="foot-col foot-main">
-        <div class="footer-logo-lockup" style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem;">
+        <div class="footer-logo-lockup">
           <div class="mini-logo-svg"></div>
-          <span class="foot-logo fade-target" role="img" aria-label="Opticent, Inc."></span>
+          <span class="foot-logo" role="img" aria-label="Opticent, Inc."></span>
         </div>
-        <p class="foot-address">2510 Green Bay Rd<br>Evanston, IL 60201<br><br><a href="mailto:info@opticenthealth.com" class="fade-target" id="f_email">info@opticenthealth.com</a></p>
+        <p class="foot-address">2510 Green Bay Rd<br>Evanston, IL 60201<br><br><a href="mailto:info@opticenthealth.com">info@opticenthealth.com</a></p>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="/">About Us</a></li>
+          <li><a href="/#about">About Us</a></li>
           <li><a href="/#leadership">Leadership</a></li>
-          <li><a href="#">News</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
       <div class="foot-col">
-        <h4>Product</h4>
+        <h4>Human</h4>
         <ul>
-          <li><a href="/products">Products</a></li>
-          <li><a href="/technology">Technology</a></li>
+          <li><a href="/aurora-r4">AuroraR4</a></li>
+          <li><a href="/aurora-c4">AuroraC4</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Animal</h4>
+        <ul>
+          <li><a href="/halo375">Halo375</a></li>
+          <li><a href="/haloc375">HaloC375</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Metrology</h4>
+        <ul>
+          <li><a href="/halom400">HaloM400</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Software</h4>
+        <ul>
+          <li><a href="/helios">Helios</a></li>
+          <li><a href="/visoct-explorer">VisOCT Explorer</a></li>
         </ul>
       </div>
     </div>
-    
     <div class="foot-bottom">
       <p>&copy; 2026 Opticent, Inc. All rights reserved.</p>
     </div>
@@ -282,126 +279,13 @@
 </div>
 
 <script>
-  let mode = 'health';
-  const data = {
-    health: {
-      // --- TEXT CONTENT ---
-      h1: 'Pushing the bounds of<br>ocular imaging.',
-      sub: 'We deliver visible-light optical coherence tomography technology, which offers the highest spatial resolution and imaging contrast in the market for clinical and preclinical use.',
-      cta: 'Learn More →', hlink: "Meet Opticent's Leaders →",
-      plabel: 'Our Partners', ptitle: "We're trusted by industry leaders worldwide.",
-      a_label: 'About Us', a_title: 'Innovating for Ophthalmic Research', a_desc: 'We strive to position our revolutionary imaging technology at the forefront of disease assessment and ophthalmic research. With a decade of experience, we aim to transform the standard of care with innovative tools that will enable unprecedented insight into the origins and treatment of blinding diseases such as Glaucoma.',
-      p_label: 'Our Products', p_title: 'We Develop Imaging Tools', p_desc: 'Our tools aide top specialists in human clinical research, small animal ophthalmic research, metrology, and high performance spectrometry.<br>Put simply, our experts can fulfill your imaging needs.', p_cta: 'View our products →',
-      f_email: 'info@opticenthealth.com',
-      l_label: 'Leadership', 
-      l_title: 'Meet the Pioneers',
-      s_label: 'Performance', 
-      s_title: 'Market-Leading Precision.', 
-      s_desc: 'Our vis-OCT technology redefined the limits of axial resolution and imaging speed. Explore the core specifications that power our clinical and research platforms.',
-      stat1_label: 'Axial Resolution', stat1_val: '1.3 &microm', stat1_desc: 'Unprecedented clarity in tissue imaging, nearly 3x higher than current state-of-the-art clinical OCTs.',
-      stat2_label: 'Scanning Angle', stat2_val: '56°', stat2_desc: 'Wide-field coverage extending to the pupil pivotal point for comprehensive retinal diagnostics.',
-      stat3_label: 'A-Line Rate', stat3_val: '125 KHz', stat3_desc: 'Ultra-fast acquisition speeds powered by our flagship Blizzard spectrometer for rapid alignment.',
-      
-      // --- IMAGE PATHS (Update these with your actual filenames) ---
-      about_img_src: '/Images/Innovating.webp?v=__VERSION__',
-      products_img_src: '/Images/Aurora.webp?v=__VERSION__'
-    },
-    metro: {
-      // --- TEXT CONTENT ---
-      h1: 'Validate your products<br>with certainty.',
-      sub: 'Our metrology devices are precise imaging instruments that are capable of micron-level resolution - capturing incredible depth information simultaneously and non-invasively.',
-      cta: 'View Capabilities →', hlink: "Meet Opticent's Experts →",
-      plabel: 'Applicable Industries', 
-      ptitle: 'Precision metrology for critical applications.',
-      p_label: 'Our Solutions', p_title: 'Tailored to Your Needs', p_desc: 'Talk to our experts to determine what your company needs, we will work with you to deliver unbeatable imaging resolution no matter what the application is.', p_cta: 'View our services →',
-      f_email: 'info@opticenthealth.com',
-      l_label: 'Experts', 
-      l_title: 'Meet Our Experts',
-      s_label: 'Performance', 
-      s_title: 'Industrial Reliability.', 
-      s_desc: 'Our metrology devices deliver micron-level accuracy without compromising your product.',
-      stat1_label: 'Lateral Resolution', stat1_val: '1.2 &microm', stat1_desc: 'We guarantee lateral accuracy within 1 micron, extending further in set cases.',
-      stat2_label: 'Imaging Depth', stat2_val: '1.5 mm', stat2_desc: 'Our technology can penetrate this far, revealing everything you need to know within.',
-      stat3_label: 'Depth of Focus', stat3_val: '4 - 28 &microm', stat3_desc: 'Variable depending on objective lens - made easily hotswappable for user convenience.',
-      
-      // --- IMAGE PATHS (Update these with your actual filenames) ---
-      about_img_src: '/Images/Tailored.webp?v=__VERSION__',
-      products_img_src: '/Images/Tailored.webp?v=__VERSION__'
-    }
-  };
-
-  function go(m, instant = false) {
-    if (m === mode && !instant) return;
-    mode = m; 
-    OpticentRouter.setMode(m);
-    
-    const d = data[m]; 
-    const sw = document.getElementById('sw'); 
-    const targets = document.querySelectorAll('.fade-target'); 
-    const isM = m === 'metro';
-
-    if (!instant) {
-      targets.forEach(t => { t.style.opacity = '0'; t.style.transform = 'translateY(4px)'; });
-    }
-
-    sw.className = 'sw' + (isM ? ' metro' : '');
-    document.getElementById('reel').style.transform = isM ? 'translateY(-18px)' : 'translateY(0)';
-    document.getElementById('lh').style.opacity = isM ? '0' : '1'; 
-    document.getElementById('lm').style.opacity = isM ? '1' : '0';
-    document.getElementById('bh').className = 'switch-btn' + (!isM ? ' sw-active-h' : ''); 
-    document.getElementById('bm').className = 'switch-btn' + (isM ? ' sw-active-m' : '');
-
-    const applyContent = () => {
-      // Update text elements
-      ['h1','sub','cta','hlink','plabel','ptitle','a_label','a_title','a_desc','p_label','p_title','p_desc','p_cta','f_email', 'l_label', 'l_title', 's_label', 's_title', 's_desc', 'stat1_label', 'stat1_val', 'stat1_desc', 'stat2_label', 'stat2_val', 'stat2_desc', 'stat3_label', 'stat3_val', 'stat3_desc'].forEach(id => {
-        const el = document.getElementById(id); 
-        if (el) el.innerHTML = d[id];
-      });
-      
-      // Swap hero video (both are loaded; only one is shown)
-      document.getElementById('hero_vid_h').hidden = isM;
-      document.getElementById('hero_vid_m').hidden = !isM;
-
-      // Update image sources
-      if (document.getElementById('about_img')) document.getElementById('about_img').src = d.about_img_src;
-      if (document.getElementById('products_img')) document.getElementById('products_img').src = d.products_img_src;
-
-      targets.forEach(t => { t.style.opacity = ''; t.style.transform = ''; });
-    };
-
-    if (instant) {
-      applyContent();
-    } else {
-      setTimeout(applyContent, 450); 
-    }
-  }
-
-  // Prevent flash on load
-  const saved = OpticentRouter.mode; 
-  if(saved === 'metro') { 
-    const style = document.createElement('style');
-    style.innerHTML = '* { transition: none !important;}';
-    document.head.appendChild(style);
-    
-    mode = 'health'; 
-    go('metro', true); 
-    
-    requestAnimationFrame(() => { 
-      requestAnimationFrame(() => { 
-        style.remove(); 
-      }); 
-    }); 
-  }
-
-  setTimeout(() => {
-    document.body.classList.add('ready');
-  }, 1000);
-</script>
-
-<script>
-  document.getElementById('menuToggle').addEventListener('click', function() {
+  document.getElementById('menuToggle').addEventListener('click', function () {
     document.getElementById('nav').classList.toggle('open');
   });
+  if (document.body.classList.contains('home')) {
+    var onScroll = function () { document.body.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
 </script>
 </body>
-</html>
+</html>

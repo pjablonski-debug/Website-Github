@@ -1,34 +1,92 @@
 {
   "hosting": {
     "public": "public",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "cleanUrls": true,
     "trailingSlash": false,
     "headers": [
       {
         "source": "**/*.@(css|js|webp|png|jpg|jpeg|gif|svg|ico|webm|mp4|woff2|pdf)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=2592000"
+          }
+        ]
       },
       {
         "source": "/",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       },
       {
         "source": "**/!(*.*)",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       },
       {
         "source": "**/*.html",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ],
-    "rewrites": [
-      { "source": "/@(health|metrology)",            "destination": "/index.html" },
-      { "source": "/@(health|metrology)/index",      "destination": "/index.html" },
-      { "source": "/@(health|metrology)/technology", "destination": "/technology.html" },
-      { "source": "/@(health|metrology)/products",   "destination": "/products.html" },
-      { "source": "/@(health|metrology)/research",   "destination": "/research.html" },
-      { "source": "/@(health|metrology)/contact",    "destination": "/contact.html" }
+    "redirects": [
+      {
+        "source": "/health",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/metrology",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/health/index",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/metrology/index",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/metrology/products",
+        "destination": "/halom400",
+        "type": 301
+      },
+      {
+        "source": "/metrology/technology",
+        "destination": "/technology",
+        "type": 301
+      },
+      {
+        "source": "/health/:page",
+        "destination": "/:page",
+        "type": 301
+      },
+      {
+        "source": "/metrology/:page",
+        "destination": "/:page",
+        "type": 301
+      }
     ]
   }
 }

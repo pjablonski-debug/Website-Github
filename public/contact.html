@@ -4,206 +4,119 @@
     <link rel="icon" href="/Images/Opticent.ico?v=__VERSION__">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Opticent | Health</title>
-    <script src="/router.js?v=__VERSION__"></script>
+    <title>Contact | Opticent</title>
+    <meta name="description" content="Contact Opticent about vis-OCT imaging systems, quotes, technical service and careers.">
+    <meta name="theme-color" content="#2b2f36">
     <link rel="stylesheet" href="/styles.css?v=__VERSION__">
     <link rel="stylesheet" href="/mobile.css?v=__VERSION__">
     <style>
-        /* Custom smaller hero for contact page */
-        .contact-hero {
-            min-height: 400px !important;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 4rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            /* Using padding prevents the white background from collapsing and exposing a gap above the footer */
-            padding: 4rem 2rem 6rem 2rem; 
-        }
-
-        .contact-info h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 36px;
-            color: #1a1a2e;
-            margin-bottom: 1.5rem;
-        }
-
-        .info-item {
-            margin-bottom: 2rem;
-        }
-
-        .info-item h4 {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--bp);
-            margin-bottom: 0.5rem;
-            transition: color 1.2s ease;
-        }
-
-        .info-item p, .info-item a {
-            font-size: 16px;
-            color: #555;
-            text-decoration: none;
-            line-height: 1.6;
-        }
-
-        .contact-form-card {
-            background: #fff;
-            padding: 3rem;
-            border-radius: 20px;
-            border: 1px solid #eee;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #333;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            transition: border-color 0.3s ease;
-        }
-        
-        .form-group textarea {
-            resize: vertical; /* Prevents horizontal resizing */
-        }
-
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: var(--ba);
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 16px;
-            background: var(--bnav);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s ease, opacity 0.3s ease;
-        }
-
-        .submit-btn:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
-        }
-
-        @media (max-width: 768px) {
-            .contact-grid { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 4rem; }
-            .hero-h1 { font-size: 32px; }
-        }
+      .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: start; }
+      .info-row { display: flex; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line-light); }
+      .info-row:last-child { border-bottom: none; }
+      .info-row .icon-badge { width: 44px; height: 44px; margin: 0; flex-shrink: 0; }
+      .info-row h4 { font-size: 13px; font-weight: 600; color: #7b8594; margin-bottom: 0.25rem; }
+      .info-row p, .info-row a { font-size: 15.5px; color: var(--ink); text-decoration: none; line-height: 1.55; }
+      .info-row a:hover { color: var(--blue-deep); }
+      .form-group { margin-bottom: 1.25rem; }
+      .form-group label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 0.45rem; color: var(--ink); }
+      .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid #d3d9e2; border-radius: 8px; background: #fff; color: var(--ink); font-family: 'Inter', sans-serif; font-size: 14.5px; transition: border-color 0.2s, box-shadow 0.2s; }
+      .form-group textarea { resize: vertical; }
+      .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,127,214,0.15); }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .submit-btn { width: 100%; padding: 14px; border: none; border-radius: 8px; background: var(--blue-deep); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer; box-shadow: 0 8px 20px rgba(21,101,192,0.25); transition: background 0.2s; }
+      .submit-btn:hover { background: #1976D2; }
+      @media (max-width: 900px) { .contact-grid, .form-row { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
 <div class="sw" id="sw">
-  <script>
-    if (OpticentRouter.mode === 'metro') {
-      document.getElementById('sw').classList.add('metro');
-    }
-  </script>
-
-  
-
   <nav id="nav">
-    <a href="/" class="logo-lockup">
-      <div class="logo-img-wrap">
-        <div class="logo-img logo-health" id="lh"><div class="logo-svg"></div></div>
-        <div class="logo-img logo-metro" id="lm"><div class="logo-svg"></div></div>
-      </div>
-      <div class="logo-text-wrap">
-        <span class="logo-opticent" role="img" aria-label="Opticent"></span>
-        <div class="logo-division"><div class="slot-reel" id="reel"><span class="slot-word">Health</span><span class="slot-word">Metrology</span></div></div>
-      </div>
+    <a href="/" class="logo-lockup" aria-label="Opticent home">
+      <div class="logo-img-wrap"><div class="logo-img"><div class="logo-svg"></div></div></div>
+      <div class="logo-text-wrap"><span class="logo-opticent" role="img" aria-label="Opticent"></span></div>
     </a>
 
     <button class="waffle-btn" id="menuToggle" aria-label="Toggle menu">
         <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="4" height="4" rx="1" />
-            <rect x="10" y="3" width="4" height="4" rx="1" />
-            <rect x="17" y="3" width="4" height="4" rx="1" />
-            <rect x="3" y="10" width="4" height="4" rx="1" />
-            <rect x="10" y="10" width="4" height="4" rx="1" />
-            <rect x="17" y="10" width="4" height="4" rx="1" />
-            <rect x="3" y="17" width="4" height="4" rx="1" />
-            <rect x="10" y="17" width="4" height="4" rx="1" />
-            <rect x="17" y="17" width="4" height="4" rx="1" />
+            <rect x="3" y="3" width="4" height="4" rx="1" /><rect x="10" y="3" width="4" height="4" rx="1" /><rect x="17" y="3" width="4" height="4" rx="1" />
+            <rect x="3" y="10" width="4" height="4" rx="1" /><rect x="10" y="10" width="4" height="4" rx="1" /><rect x="17" y="10" width="4" height="4" rx="1" />
+            <rect x="3" y="17" width="4" height="4" rx="1" /><rect x="10" y="17" width="4" height="4" rx="1" /><rect x="17" y="17" width="4" height="4" rx="1" />
         </svg>
     </button>
 
     <ul class="nav-links">
-        <li><a href="/">About Us</a></li>
-        <li><a href="/technology">Technology</a></li>
-        <li><a href="/products">Products</a></li>
-        <li><a href="/research">Research</a></li>
-        <li><a href="/contact" class="active-page">Contact Us</a></li>
+      <li><a href="/technology">Technology</a></li>
+      <li class="nav-dropdown">
+        <a href="/products" aria-haspopup="true">Products <svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="dropdown-menu">
+          <div class="dd-group">
+            <p class="dd-label">Human</p>
+            <a href="/aurora-r4"><span class="dd-name">AuroraR4</span><span class="dd-desc">Retinal imaging</span></a>
+            <a href="/aurora-c4"><span class="dd-name">AuroraC4</span><span class="dd-desc">Anterior segment imaging</span></a>
+          </div>
+          <div class="dd-group">
+            <p class="dd-label">Animal</p>
+            <a href="/halo375"><span class="dd-name">Halo375</span><span class="dd-desc">Small-animal retina</span></a>
+            <a href="/haloc375"><span class="dd-name">HaloC375</span><span class="dd-desc">Small-animal anterior segment</span></a>
+          </div>
+          <div class="dd-group">
+            <p class="dd-label">Metrology</p>
+            <a href="/halom400"><span class="dd-name">HaloM400</span><span class="dd-desc">Industrial inspection</span></a>
+          </div>
+          <a href="/products" class="dd-all"><span>View all systems →</span></a>
+        </div>
+      </li>
+      <li class="nav-dropdown">
+        <a href="/software" aria-haspopup="true">Software <svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="dropdown-menu dropdown-narrow">
+          <div class="dd-group">
+            <p class="dd-label">Software</p>
+            <a href="/helios"><span class="dd-name">Helios</span><span class="dd-desc">On-system acquisition</span></a>
+            <a href="/visoct-explorer"><span class="dd-name">VisOCT Explorer</span><span class="dd-desc">Post-processing on any device</span></a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/research">Research</a></li>
     </ul>
-    <div class="switcher-pill">
-      <button class="switch-btn sw-active-h" id="bh" onclick="go('health')">Health</button>
-      <button class="switch-btn" id="bm" onclick="go('metro')">Metrology</button>
-    </div>
+
+    <a href="/contact" class="nav-cta" aria-current="page">Contact Us</a>
   </nav>
 
-  <div class="main-container">
-    <div class="hero contact-hero">
-      <div class="hero-content fade-target" style="width: 100%; align-items: center; text-align: center; padding: 6rem 2rem;">
-        <p class="hero-eyebrow" id="h_eyebrow">Get in touch</p>
-        <h1 class="hero-h1" id="h_title">How can we help you?</h1>
-        <p class="hero-sub" id="h_sub" style="margin-bottom: 0;">Whether you are interested in our vis-OCT technology or industrial metrology solutions, our team is ready to assist.</p>
+  <header class="page-hero center">
+    <div class="page-hero-inner">
+      <div class="page-hero-text">
+        <span class="eyebrow">Contact</span>
+        <h1>How can we help you?</h1>
+        <p class="lead">Whether you are interested in vis-OCT for human or small-animal research, or in industrial metrology, our team is ready to assist.</p>
       </div>
     </div>
+  </header>
 
-    <div class="contact-grid">
-      <div class="contact-info fade-target">
-        <h2 id="info_title">Contact Information</h2>
-        <div class="info-item">
-            <h4>Office Address</h4>
-            <p>2510 Green Bay Rd<br>Evanston, IL 60201</p>
-        </div>
-        <div class="info-item">
-            <h4>Email Us</h4>
-            <p><a href="mailto:info@opticenthealth.com" id="info_email">info@opticenthealth.com</a></p>
-        </div>
-        <div class="info-item">
-            <h4>Global Support</h4>
-            <p id="info_support">Our experts are available for technical consultations, product demonstrations, and support worldwide.</p>
-        </div>
+  <section class="section mist">
+    <div class="container contact-grid">
+      <div class="card">
+        <h3 class="card-title">Contact information</h3>
+        <div class="info-row"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Office</h4><p>2510 Green Bay Rd<br>Evanston, IL 60201</p></div></div>
+        <div class="info-row"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div><div><h4>Email</h4><p><a href="mailto:info@opticenthealth.com">info@opticenthealth.com</a></p></div></div>
+        <div class="info-row"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><div><h4>Global support</h4><p>Technical consultations, product demonstrations and support, worldwide.</p></div></div>
       </div>
-
-      <div class="contact-form-card fade-target">
+      <div class="card">
+        <h3 class="card-title">Send us a message</h3>
         <form action="https://api.web3forms.com/submit" method="POST">
             
             <input type="hidden" name="access_key" value="14896506-d4d3-4e5e-83a0-5ddb24d5d506">
             <input type="hidden" name="subject" value="New Contact Inquiry">
             <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
-            <div class="form-group">
+            <div class="form-row"><div class="form-group">
                 <label for="name">Full Name</label>
                 <input type="text" id="name" name="name" placeholder="John Doe" required>
             </div>
             <div class="form-group">
                 <label for="email">Email Address</label>
                 <input type="email" id="email" name="email" placeholder="john@company.com" required>
-            </div>
+            </div></div>
             <div class="form-group">
                 <label for="interest">How can we help?</label>
                 <select id="interest" name="interest">
@@ -222,34 +135,54 @@
         </form>
       </div>
     </div>
-  </div>
-
+  </section>
   <footer>
     <div class="footer-grid">
       <div class="foot-col foot-main">
-        <div class="footer-logo-lockup" style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem;">
+        <div class="footer-logo-lockup">
           <div class="mini-logo-svg"></div>
-          <span class="foot-logo fade-target" role="img" aria-label="Opticent, Inc."></span>
+          <span class="foot-logo" role="img" aria-label="Opticent, Inc."></span>
         </div>
-        <p class="foot-address">2510 Green Bay Rd<br>Evanston, IL 60201<br><br><a href="mailto:info@opticenthealth.com" class="fade-target" id="f_email">info@opticenthealth.com</a></p>
+        <p class="foot-address">2510 Green Bay Rd<br>Evanston, IL 60201<br><br><a href="mailto:info@opticenthealth.com">info@opticenthealth.com</a></p>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="/">About Us</a></li>
+          <li><a href="/#about">About Us</a></li>
           <li><a href="/#leadership">Leadership</a></li>
-          <li><a href="#">News</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
       <div class="foot-col">
-        <h4>Product</h4>
+        <h4>Human</h4>
         <ul>
-          <li><a href="/products">Products</a></li>
-          <li><a href="/technology">Technology</a></li>
+          <li><a href="/aurora-r4">AuroraR4</a></li>
+          <li><a href="/aurora-c4">AuroraC4</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Animal</h4>
+        <ul>
+          <li><a href="/halo375">Halo375</a></li>
+          <li><a href="/haloc375">HaloC375</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Metrology</h4>
+        <ul>
+          <li><a href="/halom400">HaloM400</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Software</h4>
+        <ul>
+          <li><a href="/helios">Helios</a></li>
+          <li><a href="/visoct-explorer">VisOCT Explorer</a></li>
         </ul>
       </div>
     </div>
-    
     <div class="foot-bottom">
       <p>&copy; 2026 Opticent, Inc. All rights reserved.</p>
     </div>
@@ -257,82 +190,13 @@
 </div>
 
 <script>
-  // --- Theme Toggling Logic ---
-  let mode = 'health';
-  
-  const unifiedText = {
-    h_eyebrow: 'Get in touch',
-    h_title: 'How can we help you?',
-    h_sub: 'Whether you are interested in our vis-OCT technology or industrial metrology solutions, our team is ready to assist.',
-    info_title: 'Contact Information',
-    info_email: 'info@opticenthealth.com',
-    info_support: 'Our experts are available for technical consultations, product demonstrations, and support worldwide.',
-    f_email: 'info@opticenthealth.com'
-  };
-
-  const data = {
-    health: { ...unifiedText },
-    metro: { ...unifiedText }
-  };
-
-  function go(m, instant = false) {
-    if (m === mode && !instant) return;
-    mode = m; 
-    OpticentRouter.setMode(m);
-    
-    const d = data[m]; 
-    const sw = document.getElementById('sw'); 
-    const targets = document.querySelectorAll('.fade-target'); 
-    const isM = m === 'metro';
-
-    if (!instant) {
-      targets.forEach(t => { t.style.opacity = '0'; t.style.transform = 'translateY(4px)'; });
-    }
-
-    sw.className = 'sw' + (isM ? ' metro' : '');
-    document.getElementById('reel').style.transform = isM ? 'translateY(-18px)' : 'translateY(0)';
-    document.getElementById('lh').style.opacity = isM ? '0' : '1'; 
-    document.getElementById('lm').style.opacity = isM ? '1' : '0';
-    document.getElementById('bh').className = 'switch-btn' + (!isM ? ' sw-active-h' : ''); 
-    document.getElementById('bm').className = 'switch-btn' + (isM ? ' sw-active-m' : '');
-
-    const applyContent = () => {
-      Object.keys(d).forEach(id => {
-        const el = document.getElementById(id); 
-        if (el) {
-            if (el.tagName === 'A') el.innerText = d[id];
-            else el.innerHTML = d[id];
-        }
-      });
-      targets.forEach(t => { t.style.opacity = '1'; t.style.transform = 'translateY(0)'; });
-    };
-
-    if (instant) {
-      applyContent();
-    } else {
-      setTimeout(applyContent, 450); 
-    }
-  }
-
-  const saved = OpticentRouter.mode; 
-  if(saved === 'metro') { 
-    const style = document.createElement('style');
-    style.innerHTML = '* { transition: none !important;}';
-    document.head.appendChild(style);
-    mode = 'health'; 
-    go('metro', true); 
-    requestAnimationFrame(() => { 
-      requestAnimationFrame(() => { style.remove(); }); 
-    }); 
-  }
-
-  setTimeout(() => { document.body.classList.add('ready'); }, 1000);
-</script>
-
-<script>
-  document.getElementById('menuToggle').addEventListener('click', function() {
+  document.getElementById('menuToggle').addEventListener('click', function () {
     document.getElementById('nav').classList.toggle('open');
   });
+  if (document.body.classList.contains('home')) {
+    var onScroll = function () { document.body.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
 </script>
 </body>
 </html>
