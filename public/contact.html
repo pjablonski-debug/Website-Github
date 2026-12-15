@@ -78,6 +78,7 @@
             <a href="/helios"><span class="dd-name">Helios</span><span class="dd-desc">On-system acquisition</span></a>
             <a href="/visoct-explorer"><span class="dd-name">VisOCT Explorer</span><span class="dd-desc">Post-processing on any device</span></a>
           </div>
+          <a href="/software" class="dd-all dd-phone"><span>Software overview →</span></a>
         </div>
       </li>
       <li><a href="/research">Research</a></li>
@@ -192,10 +193,8 @@
   </footer>
 </div>
 
+<script src="/nav.js?v=__VERSION__"></script>
 <script>
-  document.getElementById('menuToggle').addEventListener('click', function () {
-    document.getElementById('nav').classList.toggle('open');
-  });
   if (document.body.classList.contains('home')) {
     var onScroll = function () { document.body.classList.toggle('scrolled', window.scrollY > 40); };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();

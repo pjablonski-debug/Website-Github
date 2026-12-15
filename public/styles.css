@@ -104,6 +104,7 @@ nav .nav-links > li > a.active-page { color: #fff; border-bottom-color: var(--sk
 .dd-all { grid-column: 1 / -1; margin-top: 0.75rem !important; padding-top: 12px !important; border-top: 1px solid var(--line-light); border-radius: 0 !important; flex-direction: row !important; }
 .dd-all span { color: var(--blue-deep); font-size: 13px; font-weight: 600; }
 .dropdown-menu a.dd-all:hover { background: none; }
+.dd-phone { display: none !important; }
 
 /* --------------------------------------------------------------------------
    Home hero (kept as approved)

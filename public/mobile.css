@@ -12,19 +12,33 @@
     .waffle-btn { order: 2; display: block; background: transparent; border: none; cursor: pointer; padding: 0.4rem; }
     .waffle-btn svg { width: 24px; height: 24px; fill: #fff; }
     nav .nav-links, nav .nav-cta { display: none; }
-    nav.open .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 0.25rem; padding: 1rem 0 0.5rem; width: 100%; order: 3; }
+    nav.open .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 1rem 0 0.5rem; width: 100%; order: 3; }
     nav.open .nav-cta { display: block; text-align: center; order: 4; width: 100%; margin: 0.75rem 0 0.5rem; }
-    nav .nav-links > li > a { padding: 10px 0; width: 100%; }
+    nav .nav-links > li > a { padding: 13px 0; width: 100%; font-size: 16px; justify-content: space-between; }
+    nav .nav-links > li + li { border-top: 1px solid var(--line-dark); }
     nav .nav-links > li > a.active-page { border-bottom-color: transparent; color: var(--sky); }
-    .nav-caret { display: none; }
-    .dropdown-menu { position: static; transform: none !important; opacity: 1; visibility: visible; width: 100%; grid-template-columns: 1fr; gap: 0.25rem; padding: 0.75rem 1rem; margin: 0 0 0.5rem; box-shadow: none; border-radius: 10px; background: rgba(255,255,255,0.05); }
+
+    /* Open menu: a full-screen panel that scrolls on its own, page behind stays put */
+    nav.open, body.home nav.open { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; align-content: flex-start; background: rgba(36,39,45,0.985); }
+    html.nav-locked, html.nav-locked body { overflow: hidden; }
+    .waffle-btn { -webkit-tap-highlight-color: transparent; }
+
+    /* Products / Software fold open on tap, one at a time */
+    .nav-caret { display: block; width: 12px; height: 12px; }
+    .nav-dropdown:hover .nav-caret, .nav-dropdown:focus-within .nav-caret { transform: none; }
+    .nav-dropdown.dd-open .nav-caret { transform: rotate(180deg); }
+    .dropdown-menu, .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { display: none; position: static; transform: none; opacity: 1; visibility: visible; transition: none; width: 100%; grid-template-columns: 1fr; gap: 0.25rem; padding: 0.75rem 1rem; margin: 0 0 0.75rem; box-shadow: none; border-radius: 10px; background: rgba(255,255,255,0.05); }
+    .nav-dropdown.dd-open .dropdown-menu { display: grid; }
     .dropdown-menu::before { display: none; }
+    .dropdown-menu a { margin: 0; padding: 10px 6px; }
     .dd-label { color: var(--sky); border-bottom-color: var(--line-dark); padding-top: 6px; }
     .dd-name { color: #fff; }
     .dd-desc { color: var(--muted-dark); }
-    .dropdown-menu a:hover { background: rgba(255,255,255,0.06); }
+    .dropdown-menu a:hover { background: transparent; }
+    .dropdown-menu a:active { background: rgba(255,255,255,0.08); }
     .dd-all { border-top-color: var(--line-dark); }
     .dd-all span { color: var(--sky); }
+    .dd-phone { display: flex !important; }
 
     /* Home hero */
     .hero-full .hero-content { padding: 7rem 1.5rem 5rem; }
