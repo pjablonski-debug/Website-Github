@@ -111,7 +111,7 @@ nav .nav-links > li > a.active-page { color: #fff; border-bottom-color: var(--sk
 -------------------------------------------------------------------------- */
 .hero { position: relative; display: flex; align-items: center; overflow: hidden; }
 .hero-full { min-height: 100vh; align-items: flex-end; }
-.hero-bg { position: absolute; inset: 0; background: url("Images/Tech Hero2.webp?v=__VERSION__") center / cover no-repeat; transform: scale(1.03); }
+.hero-bg { position: absolute; inset: 0; background: url("Images/TechHero2-aligned.webp?v=__VERSION__") center / cover no-repeat; transform: scale(1.03); }
 .hero-full::after {
   content: ''; position: absolute; inset: 0;
   background:
